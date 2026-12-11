@@ -1,4 +1,4 @@
 {
-  "us": ["CIEN", "CAT", "NBIS", "CLS", "AVGO", "JPM", "SHLD", "CRWD", "MELI", "SOFI", "IREN", "GS", "MU", "V", "MA", "RKLB", "LITE", "SEZL", "VIRT", "BE", "FTNT"],
+  "us": ["CIEN", "CAT", "NBIS", "CLS", "AVGO", "JPM", "SHLD", "CRWD", "MELI", "SOFI", "IREN", "GS", "MU", "V", "MA", "LITE", "SEZL", "VIRT", "BE", "FTNT"],
   "il": ["ACCL.TA", "AVGD.TA", "AYAL.TA", "ENLT.TA", "ESLT.TA", "GAGR.TA", "GLTL.TA", "GNRS.TA", "HIPR.TA", "IBI.TA", "KRDI.TA", "MISH.TA", "ENLT.TA","MTAV.TA", "NVPT.TA", "NXSN.TA", "QLTU.TA", "SOFW.TA", "TASE.TA", "TLSY.TA", "CMER.TA", "NXTM.TA"]
 }
