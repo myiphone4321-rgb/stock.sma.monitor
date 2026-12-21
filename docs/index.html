@@ -24,6 +24,18 @@
   </div>
 </header>
 
+<!-- Tabs -->
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs-inner" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" id="tab-us" data-tab="us"
+            aria-selected="true" aria-controls="panel-us">US</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-il" data-tab="il"
+            aria-selected="false" aria-controls="panel-il">Tel Aviv</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-watchlists" data-tab="watchlists"
+            aria-selected="false" aria-controls="panel-watchlists">Watchlists</button>
+  </div>
+</nav>
+
 <!-- Today's crosses scrollable strip -->
 <div class="tape" aria-label="Stocks that crossed an SMA recently">
   <div class="tape-track" id="tape-track"><!-- populated by app.js --></div>
@@ -31,7 +43,7 @@
 
 <main>
 
-  <section class="market-section">
+  <section class="market-section tab-panel" id="panel-us" role="tabpanel" aria-labelledby="tab-us">
     <div class="market-heading">
       <h2>US Market</h2>
       <span class="count" id="us-count">0</span>
@@ -39,7 +51,7 @@
     <div id="us-list"></div>
   </section>
 
-  <section class="market-section">
+  <section class="market-section tab-panel" id="panel-il" role="tabpanel" aria-labelledby="tab-il" hidden>
     <div class="market-heading">
       <h2>Tel Aviv Market</h2>
       <span class="count" id="il-count">0</span>
@@ -47,11 +59,94 @@
     <div id="il-list"></div>
   </section>
 
+  <section class="tab-panel" id="panel-watchlists" role="tabpanel" aria-labelledby="tab-watchlists" hidden>
+
+    <!-- GitHub access (needed only to save changes) -->
+    <div class="wl-card" id="wl-token-card">
+      <div class="wl-card-head">
+        <strong>GitHub access</strong>
+        <span class="wl-pill" id="wl-token-status">Not connected</span>
+      </div>
+      <p class="wl-help" id="wl-token-help">
+        Saving changes commits <code>watchlist.json</code> to your repo, so this page needs a
+        GitHub token. Create a <a href="https://github.com/settings/personal-access-tokens/new"
+        target="_blank" rel="noopener">fine-grained token</a> for this repository only, with
+        <b>Contents: Read and write</b> and <b>Actions: Read and write</b>, and paste it below.
+        It is stored only in this browser.
+      </p>
+      <div class="wl-token-row" id="wl-token-row">
+        <input type="password" class="wl-input" id="wl-token-input" placeholder="github_pat_…"
+               autocomplete="off" spellcheck="false" aria-label="GitHub token">
+        <button type="button" class="wl-btn" id="wl-token-save">Connect</button>
+      </div>
+      <button type="button" class="wl-btn secondary" id="wl-token-forget" hidden>Forget token</button>
+      <div class="wl-msg" id="wl-token-msg" role="status"></div>
+    </div>
+
+    <div class="wl-load-msg" id="wl-load-msg" role="status"></div>
+
+    <div class="wl-card" data-market="us">
+      <div class="market-heading">
+        <h2>US watchlist</h2>
+        <span class="count" id="wl-us-count">0</span>
+      </div>
+      <div class="wl-add">
+        <div class="wl-input-wrap">
+          <input type="text" class="wl-input" id="wl-us-input" data-market="us"
+                 placeholder="Add US stock — ticker or company name"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 role="combobox" aria-expanded="false" aria-controls="wl-us-suggest"
+                 aria-autocomplete="list" aria-label="Add US stock">
+          <ul class="wl-suggest" id="wl-us-suggest" role="listbox" hidden></ul>
+        </div>
+        <button type="button" class="wl-btn wl-add-btn" data-market="us">Add</button>
+      </div>
+      <div class="wl-msg" id="wl-us-msg" role="status"></div>
+      <ul class="wl-list" id="wl-us-list"></ul>
+    </div>
+
+    <div class="wl-card" data-market="il">
+      <div class="market-heading">
+        <h2>Tel Aviv watchlist</h2>
+        <span class="count" id="wl-il-count">0</span>
+      </div>
+      <div class="wl-add">
+        <div class="wl-input-wrap">
+          <input type="text" class="wl-input" id="wl-il-input" data-market="il"
+                 placeholder="Add TASE stock — ticker or company name"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 role="combobox" aria-expanded="false" aria-controls="wl-il-suggest"
+                 aria-autocomplete="list" aria-label="Add Tel Aviv stock">
+          <ul class="wl-suggest" id="wl-il-suggest" role="listbox" hidden></ul>
+        </div>
+        <button type="button" class="wl-btn wl-add-btn" data-market="il">Add</button>
+      </div>
+      <div class="wl-msg" id="wl-il-msg" role="status"></div>
+      <ul class="wl-list" id="wl-il-list"></ul>
+    </div>
+
+    <div class="wl-hint" id="wl-hint" hidden>
+      The autocomplete list (<code>docs/data/tickers.json</code>) wasn't found, so there are no
+      suggestions. You can still type a symbol and press Add. To build the list, run
+      <code>python scripts/build_tickers.py</code> and push the result.
+    </div>
+
+    <div class="wl-savebar" id="wl-savebar" hidden>
+      <span id="wl-save-text">0 pending changes</span>
+      <span class="wl-savebar-actions">
+        <button type="button" class="wl-btn secondary" id="wl-discard">Discard</button>
+        <button type="button" class="wl-btn" id="wl-save">Save changes</button>
+      </span>
+    </div>
+    <div class="wl-msg wl-save-msg" id="wl-save-msg" role="status"></div>
+
+  </section>
+
 </main>
 
 <footer class="site-footer">
   Refreshed automatically twice each trading day.
-  Edit <code>docs/data/watchlist.json</code> to change tracked tickers.
+  Manage tracked tickers in the Watchlists tab.
 </footer>
 
 <!-- Chart modal -->
